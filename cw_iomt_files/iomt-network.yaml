@@ -1,0 +1,124 @@
+hosts:
+  patient_monitor_0:
+    firewall:
+    routes:
+    subnet: medical_devices
+    type: medical_device
+  patient_monitor_1:
+    firewall:
+    routes:
+    subnet: medical_devices
+    type: medical_device
+  infusion_pump_0:
+    firewall:
+    routes:
+    subnet: medical_devices
+    type: medical_device
+  infusion_pump_1:
+    firewall:
+    routes:
+    subnet: medical_devices
+    type: medical_device
+  ventilator_0:
+    firewall:
+    routes:
+    subnet: medical_devices
+    type: medical_device
+  mqtt_broker:
+    firewall:
+    routes:
+    subnet: mqtt_subnet
+    type: mqtt_server
+  mqtt_gateway:
+    firewall:
+    routes:
+    subnet: mqtt_subnet
+    type: mqtt_server
+  admin_ws_0:
+    firewall:
+    routes:
+    subnet: admin_subnet
+    type: workstation
+  admin_ws_1:
+    firewall:
+    routes:
+    subnet: admin_subnet
+    type: workstation
+  admin_ws_2:
+    firewall:
+    routes:
+    subnet: admin_subnet
+    type: workstation
+  ehr_server:
+    firewall:
+    routes:
+    subnet: server_subnet
+    type: web_server
+  pacs_server:
+    firewall:
+    routes:
+    subnet: server_subnet
+    type: file_server
+  pharmacy_server:
+    firewall:
+    routes:
+    subnet: server_subnet
+    type: web_server
+  auth_server:
+    firewall:
+    routes:
+    subnet: server_subnet
+    type: ssh_jump_server
+interfaces:
+  mqtt_gateway:
+  - patient_monitor_0
+  admin_ws_0:
+  - mqtt_broker
+network:
+  desc: IoMT healthcare network for CIC-IoMT-2024 integration
+  name: iomt-network
+routers:
+  core_router:
+    default_route:
+    firewall:
+    routes:
+      - dest: 10.0.0.0/8
+        via: 10.0.0.1
+    routes_by_name:
+subnets:
+  medical_devices:
+    firewall:
+    ip_range: 192.168.10.0/24
+    router: core_router
+  mqtt_subnet:
+    firewall:
+    ip_range: 192.168.20.0/24
+    router: core_router
+  admin_subnet:
+    firewall:
+    ip_range: 192.168.30.0/24
+    router: core_router
+  server_subnet:
+    firewall:
+    ip_range: 192.168.40.0/24
+    router: core_router
+topology:
+  core_router:
+    medical_devices:
+    - patient_monitor_0
+    - patient_monitor_1
+    - infusion_pump_0
+    - infusion_pump_1
+    - ventilator_0
+    mqtt_subnet:
+    - mqtt_broker
+    - mqtt_gateway
+    admin_subnet:
+    - admin_ws_0
+    - admin_ws_1
+    - admin_ws_2
+    server_subnet:
+    - ehr_server
+    - pacs_server
+    - pharmacy_server
+    - auth_server

@@ -1,0 +1,22 @@
+# Large data files
+data/
+
+# Model checkpoints (too large for GitHub)
+models/
+logs/
+
+# Cyberwheel install (cloned separately)
+cw2/
+cw/
+
+# Python cache
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment files
+.env

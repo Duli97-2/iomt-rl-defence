@@ -1,0 +1,9 @@
+Metric,IoMT Detector,Perfect Detector
+Number of seeds,3,3
+Episodes per seed (total),500,500
+Episodes per seed (converged),351,351
+Median reward (converged),860.3 +/- 17.2,900.7 +/- 9.1
+Mean reward (converged),1029.4 +/- 163.8,939.0 +/- 30.5
+Std of reward (within-seed),1579.2 +/- 607.2,651.9 +/- 675.5
+CoV % (converged),182.7 +/- 67.5,72.9 +/- 76.1
+Convergence step,2000 +/- 0,4567 +/- 1686

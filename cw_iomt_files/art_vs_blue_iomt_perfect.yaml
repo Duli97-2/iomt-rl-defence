@@ -1,0 +1,46 @@
+experiment_name: ARTvsBlue_IoMT_Perfect
+seed: 1
+deterministic: false
+device: cpu
+async_env: false
+total_timesteps: 50000
+num_saves: 100
+num_envs: 1
+num_steps: 100
+eval_episodes: 5
+debug_mode: false
+environment: CyberwheelRL
+network_config:
+  - iomt-network.yaml
+host_config: host_defs_services.yaml
+decoy_config: decoy_hosts.yaml
+agents:
+  blue: rl_blue_agent_iomt.yaml
+  red: art_agent.yaml
+valid_targets: servers
+reward_function: RLReward
+blue_reward_function: iomt_blue_reward
+red_reward_function: reward_decoy_hits
+detector_config: perfect_detector.yaml
+network_size_compatibility: small
+max_decoys: 5
+env_id: cyberwheel
+actor_lr: 2.5e-4
+critic_lr: 2.5e-4
+anneal_lr: cosine_restarts
+min_lr: 1e-5
+restart_Tmult: 1
+gamma: 0.995
+gae_lambda: 0.95
+num_minibatches: 4
+update_epochs: 4
+norm_adv: true
+clip_coef: 0.3
+clip_vloss: true
+ent_coef: 0.02
+vf_coef: 0.5
+max_grad_norm: 0.5
+target_kl: null
+track: false
+wandb_project_name:
+wandb_entity:
